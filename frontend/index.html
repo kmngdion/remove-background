@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Background Remover</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Magic Background Remover</h1>
+            <p>Hapus background foto dan video dengan AI. Cepat, presisi, dan gratis.</p>
+        </header>
+
+        <main>
+            <section class="control-panel">
+                <div class="format-selector">
+                    <p>Format Output Image:</p>
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="png" checked>
+                        <span>PNG (Transparan)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="format" value="jpeg">
+                        <span>JPEG (Background Putih)</span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="upload-section">
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 10V9C7 6.23858 9.23858 4 12 4C14.7614 4 17 6.23858 17 9V10C19.2091 10 21 11.7909 21 14C21 15.4806 20.1956 16.8084 19 17.5M7 10C4.79086 10 3 11.7909 3 14C3 15.4806 3.8044 16.8084 5 17.5M7 10C7.43285 10 7.84965 10.0688 8.24006 10.1959M12 12V21M12 12L15 15M12 12L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="drop-text">Tarik & Lepas file di sini</p>
+                        <p class="drop-subtext">atau klik untuk memilih file (Max 10 File)</p>
+                        <p class="supported-formats">Mendukung Image & Video</p>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept="image/*,video/*" hidden>
+                </div>
+            </section>
+
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <div class="section-header">
+                    <h2>File Terpilih (<span id="fileCount">0</span>/10)</h2>
+                    <button class="btn btn-primary" id="processBtn">Mulai Proses ✨</button>
+                    <button class="btn btn-secondary" id="clearBtn" style="display: none;">Reset</button>
+                </div>
+                <div class="file-grid" id="fileGrid"></div>
+            </section>
+        </main>
+
+        <div class="overlay" id="loadingOverlay" style="display: none;">
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <h3>Sedang Memproses AI...</h3>
+                <p>Mohon tunggu, ini mungkin membutuhkan waktu tergantung jumlah dan ukuran file.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
